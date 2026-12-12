@@ -6,6 +6,7 @@ from moneda import Dinero
 from pistola import Pistola
 from boton import Boton
 from confeti import LluviaConfeti
+from musica import GestorMusica
 
 
 class Juego:
@@ -46,6 +47,8 @@ class Juego:
         self.victoria = False
         self.corriendo = True
         self._preparar_partida()
+        self.musica = GestorMusica()
+        self.musica.iniciar_fondo()
 
     # ---------- ciclo de vida ----------
     def _preparar_partida(self):
@@ -63,6 +66,7 @@ class Juego:
 
     def iniciar(self):
         self._preparar_partida()
+        self.musica.iniciar_fondo()
         self.estado = self.JUGANDO
 
     def bucle(self):
@@ -75,6 +79,7 @@ class Juego:
                 self.confeti.actualizar(dt)
             self.dibujar()
             self._presentar()
+        self.musica.detener()
 
     def _presentar(self):
         """Escala el lienzo al tamaño actual de la ventana manteniendo la proporción."""
@@ -185,6 +190,8 @@ class Juego:
             else:
                 l.perderVida()
                 self._reiniciar_posiciones()
+                if l.estarVivo():
+                    self.musica.perder_vida()
                 return
 
     def _reiniciar_posiciones(self):
@@ -202,11 +209,13 @@ class Juego:
         for p in self.policias:
             if p.vivo:
                 p.huyendo = True
+        self.musica.reproducir_pistola()
 
     def desactivarModoPersecucion(self):
         self.ladron.desactivarPersecucion()
         for p in self.policias:
             p.huyendo = False
+        self.musica.terminar_pistola()
 
     def reaparecerPolicia(self, policia):
         policia.reaparecer()
@@ -222,6 +231,7 @@ class Juego:
         self.juegoTerminado = True
         self.victoria = victoria
         self.estado = self.FIN
+        self.musica.reproducir_final(victoria)
         if victoria:
             self.confeti = LluviaConfeti(self.ancho_ventana, self.alto_ventana)
 
