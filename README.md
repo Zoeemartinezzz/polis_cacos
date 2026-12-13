@@ -6,8 +6,9 @@ Eres un ladrón que debe recoger todas las monedas del laberinto sin que lo atra
 
 ## Requisitos
 
-- Python 3.10 o superior
-- pygame 2.5 o superior (se instala con `requirements.txt`)
+- Python 3.10 o superior (probado con Python 3.13.9)
+- pygame 2.5 o superior (probado con pygame 2.6.1; se instala con `requirements.txt`)
+- Altavoces o auriculares para la música (opcional: si no hay audio, el juego funciona igual sin sonido)
 
 ## Instalación y ejecución
 
@@ -45,6 +46,13 @@ La ventana se puede redimensionar o maximizar y el juego se escala manteniendo l
 - Empiezas con 3 vidas. Si te toca un policía, pierdes una vida y todos vuelven a su posición inicial. Sin vidas, pierdes.
 - Las pistolas (en las esquinas) activan el modo persecución durante 8 segundos: los policías huyen y, si los alcanzas, desaparecen (+200 puntos) y reaparecen pasados unos segundos.
 
+## Música y sonido
+
+- Música de fondo en bucle durante la partida.
+- Al coger una pistola suena una música de persecución y, al terminar el modo persecución, vuelve la música de fondo.
+- Efectos distintos al perder una vida, al ganar y al perder.
+- Si no se puede inicializar el audio, el juego muestra un aviso en la consola y continúa sin sonido.
+
 ## Estructura del proyecto
 
 | Archivo | Clase | Responsabilidad |
@@ -59,18 +67,31 @@ La ventana se puede redimensionar o maximizar y el juego se escala manteniendo l
 | `pistola.py` | `Pistola` | Objeto que activa el modo persecución |
 | `boton.py` | `Boton` | Botón clicable de las pantallas de inicio y final |
 | `confeti.py` | `Particula`, `LluviaConfeti` | Efecto de la pantalla de victoria |
-| `recursos/` | — | Imágenes del juego |
+| `musica.py` | `GestorMusica` | Música de fondo, de persecución y efectos de sonido |
+| `recursos/` | — | Imágenes y audios del juego |
+| `docs/` | — | Diagrama UML (PDF e imagen) |
 
-## Recursos gráficos
+## Recursos gráficos y sonoros
 
-Imágenes en `recursos/` (ladrón, policía, moneda y pistola).
+Todos los recursos están en `recursos/`.
 
+| Recurso | Descripción | Fuente | 
+|---|---|---|---|
+| `ladron.webp` | Ladrón (mapache) | google | 
+| `policia.png` | Policía | google | 
+| `moneda.webp` | Moneda | google |
+| `pistola.png` | Pistola | google |
+| `Musica_Fondo.mp3`, `Musica_Pistola.mp3`, `Musica_perdervida.mp3`, `Musica_victoria.mp3`, `Musica_Perder.mp3` | Música y efectos | google | 
+
+A las imágenes se les eliminó el fondo para que se vean con transparencia.
 
 ## Uso de inteligencia artificial
 
-Uso de claude para el código y eliminacion de fondo de los recursos
+Se ha usado Claude (Anthropic) como apoyo. Las clases `Personaje`, `Ladron` y `Policia` son la base del juego. Claude se utilizó para generar `juego.py`, `main.py`, `mapa.py`, `moneda.py`, `pistola.py`, `boton.py` y `confeti.py` a partir del UML, para ajustar velocidades, pantallas y escalado, para eliminar el fondo de las imágenes  y para guiar el uso de Git y GitHub. Uso de IA en la música (`musica.py` y los audios).
+
+El detalle completo está en la memoria técnica.
 
 ## Autores
 
-- Zoe Martínez 
+- Zoe Martínez
 - Raul Cortés
